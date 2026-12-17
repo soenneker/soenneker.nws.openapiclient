@@ -3,7 +3,7 @@
   "info": {
     "title": "weather.gov API",
     "description": "weather.gov API",
-    "version": "3.12.2"
+    "version": "3.15.0"
   },
   "servers": [
     {
@@ -1206,7 +1206,7 @@
     },
     "/gridpoints/{wfo}/{x},{y}/stations": {
       "get": {
-        "description": "Returns a list of observation stations usable for a given 2.5km grid area",
+        "description": "Returns a list of approved observation stations",
         "operationId": "GridpointStations",
         "responses": {
           "200": {
@@ -1225,7 +1225,7 @@
             "content": {
               "application/geo\u002Bjson": {
                 "schema": {
-                  "$ref": "#/components/schemas/GridpointStationsSuccessResponse"
+                  "$ref": "#/components/schemas/GridpointStationsMarineSuccessResponse"
                 },
                 "x-client-original-success-schema": {
                   "$ref": "#/components/schemas/ObservationStationCollectionGeoJson"
@@ -1233,7 +1233,85 @@
               },
               "application/ld\u002Bjson": {
                 "schema": {
-                  "$ref": "#/components/schemas/GridpointStationsSuccessResponse"
+                  "$ref": "#/components/schemas/GridpointStationsMarineSuccessResponse"
+                },
+                "x-client-original-success-schema": {
+                  "$ref": "#/components/schemas/ObservationStationCollectionJsonLd"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error response.",
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "wfo",
+          "in": "path",
+          "description": "Forecast office ID",
+          "required": true,
+          "schema": {
+            "$ref": "#/components/schemas/NwsForecastOfficeId"
+          }
+        },
+        {
+          "name": "x",
+          "in": "path",
+          "description": "Forecast grid X coordinate",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        {
+          "name": "y",
+          "in": "path",
+          "description": "Forecast grid Y coordinate",
+          "required": true,
+          "schema": {
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        {
+          "$ref": "#/components/parameters/Limit"
+        }
+      ]
+    },
+    "/gridpoints/{wfo}/{x},{y}/stations/marine": {
+      "get": {
+        "description": "Returns a list of marine observation stations within 1,000 nautical miles",
+        "operationId": "GridpointStationsMarine",
+        "responses": {
+          "200": {
+            "description": "A collection of observation stations.",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/CorrelationId"
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              },
+              "X-Server-Id": {
+                "$ref": "#/components/headers/ServerId"
+              }
+            },
+            "content": {
+              "application/geo\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/GridpointStationsMarineSuccessResponse"
+                },
+                "x-client-original-success-schema": {
+                  "$ref": "#/components/schemas/ObservationStationCollectionGeoJson"
+                }
+              },
+              "application/ld\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/GridpointStationsMarineSuccessResponse"
                 },
                 "x-client-original-success-schema": {
                   "$ref": "#/components/schemas/ObservationStationCollectionJsonLd"
@@ -1928,7 +2006,7 @@
             "content": {
               "application/geo\u002Bjson": {
                 "schema": {
-                  "$ref": "#/components/schemas/GridpointStationsSuccessResponse"
+                  "$ref": "#/components/schemas/GridpointStationsMarineSuccessResponse"
                 },
                 "x-client-original-success-schema": {
                   "$ref": "#/components/schemas/ObservationStationCollectionGeoJson"
@@ -1936,7 +2014,7 @@
               },
               "application/ld\u002Bjson": {
                 "schema": {
-                  "$ref": "#/components/schemas/GridpointStationsSuccessResponse"
+                  "$ref": "#/components/schemas/GridpointStationsMarineSuccessResponse"
                 },
                 "x-client-original-success-schema": {
                   "$ref": "#/components/schemas/ObservationStationCollectionJsonLd"
@@ -2386,6 +2464,9 @@
           "200": {
             "description": "success",
             "headers": {
+              "Edge-Cache-Tag": {
+                "$ref": "#/components/headers/EdgeCacheTag"
+              },
               "X-Correlation-Id": {
                 "$ref": "#/components/headers/CorrelationId"
               },
@@ -2459,6 +2540,9 @@
           "200": {
             "description": "success",
             "headers": {
+              "Edge-Cache-Tag": {
+                "$ref": "#/components/headers/EdgeCacheTag"
+              },
               "X-Correlation-Id": {
                 "$ref": "#/components/headers/CorrelationId"
               },
@@ -2516,7 +2600,12 @@
         "operationId": "PointStations",
         "responses": {
           "301": {
-            "description": "redirect to gridpoint stations"
+            "description": "redirect to gridpoint stations",
+            "headers": {
+              "Edge-Cache-Tag": {
+                "$ref": "#/components/headers/EdgeCacheTag"
+              }
+            }
           },
           "default": {
             "description": "An error response.",
@@ -3759,6 +3848,9 @@
           "200": {
             "description": "success",
             "headers": {
+              "Edge-Cache-Tag": {
+                "$ref": "#/components/headers/EdgeCacheTag"
+              },
               "X-Correlation-Id": {
                 "$ref": "#/components/headers/CorrelationId"
               },
@@ -3890,6 +3982,9 @@
           "200": {
             "description": "success",
             "headers": {
+              "Edge-Cache-Tag": {
+                "$ref": "#/components/headers/EdgeCacheTag"
+              },
               "X-Correlation-Id": {
                 "$ref": "#/components/headers/CorrelationId"
               },
@@ -3956,6 +4051,9 @@
           "200": {
             "description": "success",
             "headers": {
+              "Edge-Cache-Tag": {
+                "$ref": "#/components/headers/EdgeCacheTag"
+              },
               "X-Correlation-Id": {
                 "$ref": "#/components/headers/CorrelationId"
               },
@@ -4022,6 +4120,9 @@
           "200": {
             "description": "success",
             "headers": {
+              "Edge-Cache-Tag": {
+                "$ref": "#/components/headers/EdgeCacheTag"
+              },
               "X-Correlation-Id": {
                 "$ref": "#/components/headers/CorrelationId"
               },
@@ -4088,6 +4189,9 @@
           "200": {
             "description": "success",
             "headers": {
+              "Edge-Cache-Tag": {
+                "$ref": "#/components/headers/EdgeCacheTag"
+              },
               "X-Correlation-Id": {
                 "$ref": "#/components/headers/CorrelationId"
               },
@@ -4173,6 +4277,9 @@
           "200": {
             "description": "success",
             "headers": {
+              "Edge-Cache-Tag": {
+                "$ref": "#/components/headers/EdgeCacheTag"
+              },
               "X-Correlation-Id": {
                 "$ref": "#/components/headers/CorrelationId"
               },
@@ -4224,7 +4331,7 @@
     },
     "/zones/forecast/{zoneId}/stations": {
       "get": {
-        "description": "Returns a list of observation stations for a given zone",
+        "description": "Returns a list of observation stations for a given zone. Origin responses include Edge-Cache-Tag with nwsapi-zones; Akamai may hide it from clients.",
         "operationId": "ZoneStations",
         "responses": {
           "200": {
@@ -4243,7 +4350,7 @@
             "content": {
               "application/geo\u002Bjson": {
                 "schema": {
-                  "$ref": "#/components/schemas/GridpointStationsSuccessResponse"
+                  "$ref": "#/components/schemas/GridpointStationsMarineSuccessResponse"
                 },
                 "x-client-original-success-schema": {
                   "$ref": "#/components/schemas/ObservationStationCollectionGeoJson"
@@ -4251,7 +4358,70 @@
               },
               "application/ld\u002Bjson": {
                 "schema": {
-                  "$ref": "#/components/schemas/GridpointStationsSuccessResponse"
+                  "$ref": "#/components/schemas/GridpointStationsMarineSuccessResponse"
+                },
+                "x-client-original-success-schema": {
+                  "$ref": "#/components/schemas/ObservationStationCollectionJsonLd"
+                }
+              }
+            }
+          },
+          "default": {
+            "description": "An error response.",
+            "$ref": "#/components/responses/Error"
+          }
+        }
+      },
+      "parameters": [
+        {
+          "name": "zoneId",
+          "in": "path",
+          "description": "NWS public zone/county identifier",
+          "required": true,
+          "schema": {
+            "pattern": "^(A[KLMNRSZ]|C[AOT]|D[CE]|F[LM]|G[AMU]|I[ADLN]|K[SY]|L[ACEHMOS]|M[ADEHINOPST]|N[CDEHJMVY]|O[HKR]|P[AHKMRSWZ]|S[CDL]|T[NX]|UT|V[AIT]|W[AIVY]|[HR]I)[CZ]\\d{3}$",
+            "type": "string",
+            "description": "UGC identifier for a NWS forecast zone or county.\nThe first two letters will correspond to either a state code or marine area code (see #/components/schemas/StateTerritoryCode and #/components/schemas/MarineAreaCode for lists of valid letter combinations).\nThe third letter will be Z for public/fire zone or C for county.\n"
+          }
+        },
+        {
+          "$ref": "#/components/parameters/Limit"
+        },
+        {
+          "$ref": "#/components/parameters/PaginationCursor"
+        }
+      ]
+    },
+    "/zones/forecast/{zoneId}/stations/marine": {
+      "get": {
+        "description": "Returns a list of marine observation stations for a given zone. Origin responses include Edge-Cache-Tag with nwsapi-zones; Akamai may hide it from clients.",
+        "operationId": "ZoneStationsMarine",
+        "responses": {
+          "200": {
+            "description": "A collection of observation stations.",
+            "headers": {
+              "X-Correlation-Id": {
+                "$ref": "#/components/headers/CorrelationId"
+              },
+              "X-Request-Id": {
+                "$ref": "#/components/headers/RequestId"
+              },
+              "X-Server-Id": {
+                "$ref": "#/components/headers/ServerId"
+              }
+            },
+            "content": {
+              "application/geo\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/GridpointStationsMarineSuccessResponse"
+                },
+                "x-client-original-success-schema": {
+                  "$ref": "#/components/schemas/ObservationStationCollectionGeoJson"
+                }
+              },
+              "application/ld\u002Bjson": {
+                "schema": {
+                  "$ref": "#/components/schemas/GridpointStationsMarineSuccessResponse"
                 },
                 "x-client-original-success-schema": {
                   "$ref": "#/components/schemas/ObservationStationCollectionJsonLd"
@@ -7784,13 +7954,22 @@
             "type": "string",
             "x-client-original-format": "iana-time-zone-identifier"
           },
+          "dataProviders": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A list of data providers from the MADIS system https://madis.ncep.noaa.gov/ for this station.\nSome data providers have sub-providers. In these cases, there will be two entries in this array: one with only the main provider, and one of the form \u0022mainProvider:subProvider\u0022.\n"
+          },
           "provider": {
             "type": "string",
-            "description": "The data provider for this station. E.g., \u0022ASOS,\u0022 \u0022MesoWest,\u0022 etc."
+            "description": "Deprecated; see the \u0022dataProviders\u0022 property.",
+            "deprecated": true
           },
           "subProvider": {
             "type": "string",
-            "description": "The sub-provider of for this station. E.g., \u0022FAA,\u0022 \u0022DOT,\u0022 etc."
+            "description": "Deprecated; see the \u0022dataProviders\u0022 property.",
+            "deprecated": true
           },
           "forecast": {
             "type": "string",
@@ -11400,7 +11579,7 @@
           }
         ]
       },
-      "GridpointStationsSuccessResponse": {
+      "GridpointStationsMarineSuccessResponse": {
         "anyOf": [
           {
             "$ref": "#/components/schemas/ObservationStationCollectionGeoJson"
@@ -12096,6 +12275,12 @@
       }
     },
     "headers": {
+      "EdgeCacheTag": {
+        "description": "Comma-separated origin cache tags for Akamai purges. Point paths use nwsapi-points; /zones and its subroutes use nwsapi-zones. Akamai normally removes this header from downstream responses.",
+        "schema": {
+          "type": "string"
+        }
+      },
       "CorrelationId": {
         "description": "A unique identifier for the request, used for NWS debugging purposes. Please include this identifier with any correspondence to help us investigate your issue.\n",
         "schema": {
@@ -12964,6 +13149,16 @@
         }
       ]
     },
+    "GridpointStationsSuccessResponse": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/ObservationStationCollectionGeoJson"
+        },
+        {
+          "$ref": "#/components/schemas/ObservationStationCollectionJsonLd"
+        }
+      ]
+    },
     "StationObservationTimeSuccessResponse": {
       "anyOf": [
         {
@@ -13005,6 +13200,16 @@
       ]
     },
     "ZoneStationsSuccessResponse": {
+      "anyOf": [
+        {
+          "$ref": "#/components/schemas/ObservationStationCollectionGeoJson"
+        },
+        {
+          "$ref": "#/components/schemas/ObservationStationCollectionJsonLd"
+        }
+      ]
+    },
+    "ZoneStationsMarineSuccessResponse": {
       "anyOf": [
         {
           "$ref": "#/components/schemas/ObservationStationCollectionGeoJson"

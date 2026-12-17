@@ -1,8 +1,8 @@
 {
-  "descriptionHash": "9C743F7C21CBED0D19C3E78CCB02D8FF3CEB659680CD4ED50F7B3E39C33B4376DC7033E7577D276684C01F5E766C4AFCED77A80422533C36BFDDC234C1F86C11",
+  "descriptionHash": "5EF9DBB8A6427E4B7446563814867056F79E1A1AFED6136BDB1C3511835808A10F88E55316C41E03A920D32E6985AE1D7905A0F100F6F9D7E3B3DB91A7CF736C",
   "descriptionLocation": "../../fixed.json",
   "lockFileVersion": "1.0.0",
-  "kiotaVersion": "1.39.0",
+  "kiotaVersion": "1.40.0",
   "clientClassName": "NwsOpenApiClient",
   "typeAccessModifier": "Public",
   "clientNamespaceName": "Soenneker.Nws.OpenApiClient",

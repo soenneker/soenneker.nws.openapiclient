@@ -23,6 +23,8 @@ namespace Soenneker.Nws.OpenApiClient.Models
             else if (parseNode.GetChildNode("@context") is { } nullNodeContext && nullNodeContext.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Context = null;
             if (parseNode.GetChildNode("county") is null) { _explicitNullValueCounty = default!; _explicitNullProperties?.Remove("county"); }
             else if (parseNode.GetChildNode("county") is { } nullNodeCounty && nullNodeCounty.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) County = null;
+            if (parseNode.GetChildNode("dataProviders") is null) { _explicitNullValueDataProviders = default!; _explicitNullProperties?.Remove("dataProviders"); }
+            else if (parseNode.GetChildNode("dataProviders") is { } nullNodeDataProviders && nullNodeDataProviders.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) DataProviders = null;
             if (parseNode.GetChildNode("distance") is null) { _explicitNullValueDistance = default!; _explicitNullProperties?.Remove("distance"); }
             else if (parseNode.GetChildNode("distance") is { } nullNodeDistance && nullNodeDistance.GetObjectValue<global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode>(global::Microsoft.Kiota.Abstractions.Serialization.UntypedNode.CreateFromDiscriminatorValue) is null or global::Microsoft.Kiota.Abstractions.Serialization.UntypedNull) Distance = null;
             if (parseNode.GetChildNode("elevation") is null) { _explicitNullValueElevation = default!; _explicitNullProperties?.Remove("elevation"); }
@@ -78,6 +80,16 @@ namespace Soenneker.Nws.OpenApiClient.Models
 #else
         public string County { get => _explicitNullValueCounty; set { _explicitNullValueCounty = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("county"); else _explicitNullProperties?.Remove("county"); } }
         private string _explicitNullValueCounty = default!;
+#endif
+        /// <summary>A list of data providers from the MADIS system https://madis.ncep.noaa.gov/ for this station.Some data providers have sub-providers. In these cases, there will be two entries in this array: one with only the main provider, and one of the form &quot;mainProvider:subProvider&quot;.</summary>
+#if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
+#nullable enable
+        public List<string>? DataProviders { get => _explicitNullValueDataProviders; set { _explicitNullValueDataProviders = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dataProviders"); else _explicitNullProperties?.Remove("dataProviders"); } }
+        private List<string>? _explicitNullValueDataProviders = default!;
+#nullable restore
+#else
+        public List<string> DataProviders { get => _explicitNullValueDataProviders; set { _explicitNullValueDataProviders = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("dataProviders"); else _explicitNullProperties?.Remove("dataProviders"); } }
+        private List<string> _explicitNullValueDataProviders = default!;
 #endif
         /// <summary>A structured value representing a measurement and its unit of measure. This object is a slightly modified version of the schema.org definition at https://schema.org/QuantitativeValue</summary>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
@@ -149,7 +161,8 @@ namespace Soenneker.Nws.OpenApiClient.Models
         public string Name { get => _explicitNullValueName; set { _explicitNullValueName = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("name"); else _explicitNullProperties?.Remove("name"); } }
         private string _explicitNullValueName = default!;
 #endif
-        /// <summary>The data provider for this station. E.g., &quot;ASOS,&quot; &quot;MesoWest,&quot; etc.</summary>
+        /// <summary>Deprecated; see the &quot;dataProviders&quot; property.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? Provider { get => _explicitNullValueProvider; set { _explicitNullValueProvider = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("provider"); else _explicitNullProperties?.Remove("provider"); } }
@@ -169,7 +182,8 @@ namespace Soenneker.Nws.OpenApiClient.Models
         public string StationIdentifier { get => _explicitNullValueStationIdentifier; set { _explicitNullValueStationIdentifier = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("stationIdentifier"); else _explicitNullProperties?.Remove("stationIdentifier"); } }
         private string _explicitNullValueStationIdentifier = default!;
 #endif
-        /// <summary>The sub-provider of for this station. E.g., &quot;FAA,&quot; &quot;DOT,&quot; etc.</summary>
+        /// <summary>Deprecated; see the &quot;dataProviders&quot; property.</summary>
+        [Obsolete("")]
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
         public string? SubProvider { get => _explicitNullValueSubProvider; set { _explicitNullValueSubProvider = value; if (value is null) (_explicitNullProperties ??= new global::System.Collections.Generic.HashSet<string>()).Add("subProvider"); else _explicitNullProperties?.Remove("subProvider"); } }
@@ -208,11 +222,12 @@ namespace Soenneker.Nws.OpenApiClient.Models
         /// <returns>A IDictionary&lt;string, Action&lt;IParseNode&gt;&gt;</returns>
         public virtual IDictionary<string, Action<IParseNode>> GetFieldDeserializers()
         {
-            return new Dictionary<string, Action<IParseNode>>(15)
+            return new Dictionary<string, Action<IParseNode>>(16)
             {
                 { "bearing", n => { Bearing = n.GetObjectValue<global::Soenneker.Nws.OpenApiClient.Models.QuantitativeValue>(global::Soenneker.Nws.OpenApiClient.Models.QuantitativeValue.CreateFromDiscriminatorValue); } },
                 { "@context", n => { Context = n.GetObjectValue<UntypedNode>(UntypedNode.CreateFromDiscriminatorValue); } },
                 { "county", n => { County = n.GetStringValue(); } },
+                { "dataProviders", n => { DataProviders = n.GetCollectionOfPrimitiveValues<string>()?.AsList(); } },
                 { "distance", n => { Distance = n.GetObjectValue<global::Soenneker.Nws.OpenApiClient.Models.QuantitativeValue>(global::Soenneker.Nws.OpenApiClient.Models.QuantitativeValue.CreateFromDiscriminatorValue); } },
                 { "elevation", n => { Elevation = n.GetObjectValue<global::Soenneker.Nws.OpenApiClient.Models.QuantitativeValue>(global::Soenneker.Nws.OpenApiClient.Models.QuantitativeValue.CreateFromDiscriminatorValue); } },
                 { "fireWeatherZone", n => { FireWeatherZone = n.GetStringValue(); } },
@@ -237,6 +252,7 @@ namespace Soenneker.Nws.OpenApiClient.Models
             writer.WriteObjectValue<global::Soenneker.Nws.OpenApiClient.Models.QuantitativeValue>("bearing", Bearing);
             writer.WriteObjectValue<UntypedNode>("@context", Context);
             writer.WriteStringValue("county", County);
+            writer.WriteCollectionOfPrimitiveValues<string>("dataProviders", DataProviders);
             writer.WriteObjectValue<global::Soenneker.Nws.OpenApiClient.Models.QuantitativeValue>("distance", Distance);
             writer.WriteObjectValue<global::Soenneker.Nws.OpenApiClient.Models.QuantitativeValue>("elevation", Elevation);
             writer.WriteStringValue("fireWeatherZone", FireWeatherZone);

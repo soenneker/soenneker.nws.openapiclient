@@ -3,6 +3,7 @@
 using Microsoft.Kiota.Abstractions.Extensions;
 using Microsoft.Kiota.Abstractions.Serialization;
 using Microsoft.Kiota.Abstractions;
+using Soenneker.Nws.OpenApiClient.Gridpoints.Item.WithXWithY.Stations.Marine;
 using Soenneker.Nws.OpenApiClient.Models;
 using System.Collections.Generic;
 using System.IO;
@@ -17,6 +18,11 @@ namespace Soenneker.Nws.OpenApiClient.Gridpoints.Item.WithXWithY.Stations
     [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
     public partial class StationsRequestBuilder : BaseRequestBuilder
     {
+        /// <summary>The marine property</summary>
+        public global::Soenneker.Nws.OpenApiClient.Gridpoints.Item.WithXWithY.Stations.Marine.MarineRequestBuilder Marine
+        {
+            get => new global::Soenneker.Nws.OpenApiClient.Gridpoints.Item.WithXWithY.Stations.Marine.MarineRequestBuilder(PathParameters, RequestAdapter);
+        }
         /// <summary>
         /// Instantiates a new <see cref="global::Soenneker.Nws.OpenApiClient.Gridpoints.Item.WithXWithY.Stations.StationsRequestBuilder"/> and sets the default values.
         /// </summary>
@@ -34,19 +40,19 @@ namespace Soenneker.Nws.OpenApiClient.Gridpoints.Item.WithXWithY.Stations
         {
         }
         /// <summary>
-        /// Returns a list of observation stations usable for a given 2.5km grid area
+        /// Returns a list of approved observation stations
         /// </summary>
-        /// <returns>A <see cref="global::Soenneker.Nws.OpenApiClient.Models.GridpointStationsSuccessResponse"/></returns>
+        /// <returns>A <see cref="global::Soenneker.Nws.OpenApiClient.Models.GridpointStationsMarineSuccessResponse"/></returns>
         /// <param name="cancellationToken">Cancellation token to use when cancelling requests</param>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
         /// <exception cref="global::Soenneker.Nws.OpenApiClient.Models.ProblemDetail">When receiving a 4XX or 5XX status code</exception>
 #if NETSTANDARD2_1_OR_GREATER || NETCOREAPP3_1_OR_GREATER
 #nullable enable
-        public async Task<global::Soenneker.Nws.OpenApiClient.Models.GridpointStationsSuccessResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.Nws.OpenApiClient.Gridpoints.Item.WithXWithY.Stations.StationsRequestBuilder.StationsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Nws.OpenApiClient.Models.GridpointStationsMarineSuccessResponse?> GetAsync(Action<RequestConfiguration<global::Soenneker.Nws.OpenApiClient.Gridpoints.Item.WithXWithY.Stations.StationsRequestBuilder.StationsRequestBuilderGetQueryParameters>>? requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #nullable restore
 #else
-        public async Task<global::Soenneker.Nws.OpenApiClient.Models.GridpointStationsSuccessResponse> GetAsync(Action<RequestConfiguration<global::Soenneker.Nws.OpenApiClient.Gridpoints.Item.WithXWithY.Stations.StationsRequestBuilder.StationsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
+        public async Task<global::Soenneker.Nws.OpenApiClient.Models.GridpointStationsMarineSuccessResponse> GetAsync(Action<RequestConfiguration<global::Soenneker.Nws.OpenApiClient.Gridpoints.Item.WithXWithY.Stations.StationsRequestBuilder.StationsRequestBuilderGetQueryParameters>> requestConfiguration = default, CancellationToken cancellationToken = default)
         {
 #endif
             var requestInfo = ToGetRequestInformation(requestConfiguration);
@@ -54,10 +60,10 @@ namespace Soenneker.Nws.OpenApiClient.Gridpoints.Item.WithXWithY.Stations
             {
                 { "XXX", global::Soenneker.Nws.OpenApiClient.Models.ProblemDetail.CreateFromDiscriminatorValue },
             };
-            return await RequestAdapter.SendAsync<global::Soenneker.Nws.OpenApiClient.Models.GridpointStationsSuccessResponse>(requestInfo, global::Soenneker.Nws.OpenApiClient.Models.GridpointStationsSuccessResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
+            return await RequestAdapter.SendAsync<global::Soenneker.Nws.OpenApiClient.Models.GridpointStationsMarineSuccessResponse>(requestInfo, global::Soenneker.Nws.OpenApiClient.Models.GridpointStationsMarineSuccessResponse.CreateFromDiscriminatorValue, errorMapping, cancellationToken).ConfigureAwait(false);
         }
         /// <summary>
-        /// Returns a list of observation stations usable for a given 2.5km grid area
+        /// Returns a list of approved observation stations
         /// </summary>
         /// <returns>A <see cref="RequestInformation"/></returns>
         /// <param name="requestConfiguration">Configuration for the request such as headers, query parameters, and middleware options.</param>
@@ -85,7 +91,7 @@ namespace Soenneker.Nws.OpenApiClient.Gridpoints.Item.WithXWithY.Stations
             return new global::Soenneker.Nws.OpenApiClient.Gridpoints.Item.WithXWithY.Stations.StationsRequestBuilder(rawUrl, RequestAdapter);
         }
         /// <summary>
-        /// Returns a list of observation stations usable for a given 2.5km grid area
+        /// Returns a list of approved observation stations
         /// </summary>
         [global::System.CodeDom.Compiler.GeneratedCode("Kiota", "1.0.0")]
         public partial class StationsRequestBuilderGetQueryParameters 
